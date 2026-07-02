@@ -1,0 +1,22 @@
+participant "develop" as D
+participant "feature/ or bugfix/" as B
+participant "staging" as S
+participant "main" as M
+
+D -> B: Branch from develop
+
+B -> B: Push changes
+
+box right of B: Auto-deployment \n to branch preview
+
+B -> D: Merge PR
+
+box right of D: Auto-deployment \nto develop
+
+D -> S: Promote for UAT
+
+box right of S: Auto-deployment \nto staging
+
+S -> M: Promote to production
+
+box right of M: Auto-deployment \nto production

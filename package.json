@@ -1,0 +1,74 @@
+{
+  "name": "akqa-mach-starter",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "test/*"
+  ],
+  "packageManager": "yarn@1.22.19",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "turbo build",
+    "build:storybook": "turbo build:storybook",
+    "cm": "cz",
+    "dev": "turbo dev",
+    "dev:storybook": "turbo dev:storybook",
+    "env:pull": "yarn env:pull:contentful && yarn env:pull:contentstack && yarn env:pull:kontent",
+    "env:pull:contentful": "cd apps/web && vercel link --yes --scope akqa-apac --project akqa-mach-starter-contentful && vercel env pull --yes --environment=production ../../env.contentful.local",
+    "env:pull:contentstack": "cd apps/web && vercel link --yes --scope akqa-apac --project akqa-mach-starter-contentstack && vercel env pull --yes --environment=production ../../env.contentstack.local",
+    "env:pull:kontent": "cd apps/web && vercel link --yes --scope akqa-apac --project akqa-mach-starter-kontent.ai && vercel env pull --yes --environment=production ../../env.kontent.local",
+    "env:use:contentful": "ln -sf ../../env.contentful.local apps/web/.env.local",
+    "env:use:contentstack": "ln -sf ../../env.contentstack.local apps/web/.env.local",
+    "env:use:kontent": "ln -sf ../../env.kontent.local apps/web/.env.local",
+    "format": "prettier --write \"**/*.{json,js,ts,tsx,css,yml,feature}\"",
+    "generate:build": "turbo generate:build",
+    "generate:dev": "turbo generate:dev",
+    "index:all": "yarn index:contentful && yarn index:contentstack && yarn index:kontent",
+    "index:contentful": "yarn env:use:contentful && yarn workspace web index:content",
+    "index:contentstack": "yarn env:use:contentstack && yarn workspace web index:content",
+    "index:kontent": "yarn env:use:kontent && yarn workspace web index:content",
+    "lint": "turbo lint",
+    "lint:monorepo": "manypkg check",
+    "lint:staged": "lint-staged --relative --verbose",
+    "playwright:install": "yarn workspace @repo/acceptance-test playwright:install",
+    "plop": "plop",
+    "prepare": "husky install",
+    "test": "turbo run test",
+    "test:e2e": "yarn workspace @repo/acceptance-test test:e2e",
+    "test:e2e:ci": "yarn workspace @repo/acceptance-test test:e2e:ci",
+    "typecheck": "turbo typecheck"
+  },
+  "dependencies": {
+    "@commitlint/cli": "^19.2.0",
+    "@commitlint/config-conventional": "^19.1.0",
+    "@commitlint/cz-commitlint": "^19.2.0",
+    "@manypkg/cli": "^0.21.3",
+    "@repo/eslint-config": "*",
+    "@repo/typescript-config": "*",
+    "@trivago/prettier-plugin-sort-imports": "^4.3.0",
+    "commitizen": "^4.3.0",
+    "find-up": "^7.0.0",
+    "husky": "^8.0.0",
+    "lint-staged": "^13.0.3",
+    "plop": "3.1.1",
+    "prettier": "^3.2.5",
+    "prettier-plugin-gherkin": "^4.0.0",
+    "prettier-plugin-pkg": "^0.18.1",
+    "turbo": "latest"
+  },
+  "resolutions": {
+    "storybook": "10.3.6"
+  },
+  "msw": {
+    "workerDirectory": [
+      "apps/web/public"
+    ]
+  },
+  "volta": {
+    "node": "24.15.0",
+    "yarn": "1.22.22"
+  }
+}

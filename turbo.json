@@ -1,0 +1,129 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["**/.env.*local"],
+  "globalEnv": [
+    "AIRTABLE_API_KEY",
+    "AIRTABLE_BASE_ID",
+    "AIRTABLE_BASE_URL",
+    "AIRTABLE_TABLE_NAME",
+    "CMS_PROVIDER",
+    "CMS_ACCESS_TOKEN",
+    "CMS_PREVIEW_ACCESS_TOKEN",
+    "ENABLE_PREVIEW",
+    "CMS_REGION",
+    "CMS_SPACE_KEY",
+    "NEXT_PUBLIC_ALGOLIA_API_KEY",
+    "NEXT_PUBLIC_ALGOLIA_APP_ID",
+    "NEXT_PUBLIC_CMS_BRANCH",
+    "NEXT_PUBLIC_CMS_ENVIRONMENT",
+    "NEXT_PUBLIC_CONTACT_US_PAGE_SLUG",
+    "NEXT_PUBLIC_GOOGLE_MAPS_API_KEY",
+    "NEXT_PUBLIC_INDEX_PREFIX",
+    "NEXT_PUBLIC_LOCALES",
+    "NEXT_PUBLIC_NEWS_PAGE_SLUG",
+    "NEXT_PUBLIC_SITE_ORIGIN",
+    "NEXT_PUBLIC_SEARCH_PAGE_SLUG",
+    "NODE_ENV",
+    "VALID_ENVIRONMENTS",
+    "VERCEL_WEBHOOK_SECRET",
+    "NEW_RELIC_LICENSE_KEY",
+    "NEW_RELIC_LOG_API_URL",
+    "BUILD_FAILURE_WEBHOOK_ENABLED",
+    "BUILD_FAILURE_DEPLOYMENT_ENVS"
+  ],
+  "globalPassThroughEnv": [
+    "__NEXT_I18N_SUPPORT",
+    "ANALYZE",
+    "BASE_URL",
+    "BASE_URL_CONTENTFUL",
+    "BASE_URL_CONTENTSTACK",
+    "BASE_URL_KONTENT",
+    "BITBUCKET_BRANCH",
+    "BITBUCKET_COMMIT",
+    "BITBUCKET_REPO_SLUG",
+    "CI_SKIP_VERCEL_WAIT",
+    "E2E_CMS_TARGET",
+    "E2E_USE_VERCEL_PREVIEW",
+    "E2E_VERCEL_WAIT_POLL_SEC",
+    "E2E_VERCEL_WAIT_TIMEOUT_SEC",
+    "CHROMATIC_PROJECT_TOKEN",
+    "ENV",
+    "STORYBOOK_BASE_URL",
+    "CHROME_PATH",
+    "CHROMIUM_EXECUTABLE_PATH",
+    "CI",
+    "E2E_SEARCH_BUTTON_LABEL",
+    "E2E_VERCEL_PROTECTION_BYPASS_CONTENTFUL",
+    "E2E_VERCEL_PROTECTION_BYPASS_CONTENTSTACK",
+    "E2E_VERCEL_PROTECTION_BYPASS_KONTENT",
+    "E2E_VERCEL_PROTECTION_BYPASS",
+    "FORCE_LIGHTHOUSE_ON_LOCAL_DEV",
+    "VERCEL_API_TOKEN",
+    "VERCEL_AUTOMATION_BYPASS_SECRET",
+    "VERCEL_GIT_COMMIT_REF",
+    "VERCEL_GIT_REPO_SLUG",
+    "VERCEL_TEAM_ID",
+    "VERCEL_TEAM_SLUG",
+    "VERCEL_TOKEN",
+    "IGNORE_TYPESCRIPT_ERRORS",
+    "LHCI_*",
+    "LIGHTHOUSE_MIN_ACCESSIBILITY_SCORE",
+    "LIGHTHOUSE_MIN_BEST_PRACTICES_SCORE",
+    "LIGHTHOUSE_MIN_PERFORMANCE_SCORE",
+    "LIGHTHOUSE_MIN_SEO_SCORE",
+    "MIN_LH_ACCESSIBILITY_SCORE",
+    "MIN_LH_PERF_SCORE",
+    "PLAYWRIGHT_START_WEBSERVER",
+    "PLAYWRIGHT_WEB_SERVER_PORT",
+    "PLAYWRIGHT_WORKERS",
+    "PLAYWRIGHT_SHARD_WORKERS",
+    "STORYBOOK_SERVE_PORT",
+    "SKIP_LIGHTHOUSE_TESTS"
+  ],
+  "pipeline": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "test": {
+      "outputs": ["coverage/**"],
+      "dependsOn": []
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "dev:storybook": {
+      "cache": false,
+      "persistent": true
+    },
+    "build:storybook:ci": {
+      "dependsOn": [],
+      "outputs": ["storybook-static/**"]
+    },
+    "build:storybook": {
+      "dependsOn": [],
+      "outputs": ["storybook-static/**"]
+    },
+    "generate:dev": {
+      "cache": false,
+      "dependsOn": []
+    },
+    "generate:build": {
+      "dependsOn": []
+    },
+    "generate": {
+      "dependsOn": []
+    },
+    "generate:stubs": {
+      "cache": false,
+      "dependsOn": []
+    }
+  }
+}

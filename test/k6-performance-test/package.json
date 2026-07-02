@@ -1,0 +1,27 @@
+{
+  "name": "@repo/k6-performance-test",
+  "version": "0.0.0",
+  "description": "k6 load and performance tests (API + page journeys) for the MACH Starter.",
+  "private": true,
+  "scripts": {
+    "clean": "rimraf results",
+    "report": "bash scripts/open-latest-report.sh",
+    "test:api": "bash scripts/run-k6.sh tests/api/api.test.ts",
+    "test:baseline": "bash scripts/run-k6.sh tests/baseline.ts",
+    "test:load": "bash scripts/run-k6.sh tests/load.ts",
+    "test:local": "cross-env ENV=local bash scripts/run-k6.sh tests/smoke.ts",
+    "test:smoke": "bash scripts/run-k6.sh tests/smoke.ts",
+    "typecheck": "tsc --noEmit",
+    "validate": "bash scripts/run-k6.sh tests/smoke.ts"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "*",
+    "@types/k6": "^1.3.0",
+    "cross-env": "7.0.3",
+    "rimraf": "^5.0.5",
+    "typescript": "5.9.3"
+  },
+  "volta": {
+    "extends": "../../package.json"
+  }
+}

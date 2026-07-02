@@ -1,0 +1,27 @@
+import { renderWithPageContext } from '@repo/ui/utils/testing'
+import '@testing-library/jest-dom'
+import { screen, cleanup } from '@testing-library/react'
+import {{name}}, { {{name}}Props } from './{{name}}'
+
+const defaultProps: {{name}}Props = {
+  // TODO: add props here
+}
+
+function render{{name}}(props: Partial<{{name}}Props>, locale = 'en', slug = '/') {
+  return renderWithPageContext({ locale, slug, children: <{{name}} {...{ ...defaultProps, ...props }} /> })
+}
+
+afterEach(cleanup)
+
+describe('<{{name}} />', () => {
+  // Note: this is a trivial example that should be replaced
+  it('renders without error', () => {
+    const props: {{name}}Props = {
+      // TODO: add test props here
+    }
+
+    render{{name}}(props)
+
+    // TODO: add assertions here
+  })
+})

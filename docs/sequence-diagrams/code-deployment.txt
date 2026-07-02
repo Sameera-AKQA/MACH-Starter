@@ -1,0 +1,19 @@
+# Code Deployment
+
+actor "Developer" as D
+fontawesome5brands f171 "Bitbucket" as B
+database "Contentstack" as CS
+fontawesome5brands e07d "Cloudflare" as W
+
+D -> B: Push code changes
+
+activate B
+
+B -> CS: Request content
+CS --> B: Respond with content
+
+box over B: Build website
+
+B -> W: Deploy built website
+
+deactivateafter B

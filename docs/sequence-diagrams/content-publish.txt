@@ -1,0 +1,35 @@
+# Content Publish
+
+actor "Content Manager" as CM
+database "Contentstack" as CS
+fontawesome5brands e07d "Cloudflare" as W
+fontawesome5brands f171 "Bitbucket" as B
+fontawesome5brands f36c "Algolia" as A
+
+CM -> CS: Publish content
+
+CS -> W: Trigger webhook
+
+activate W 
+W -> A: Request removal of \nunpublished documents
+
+box over A: Remove documents\nfrom index
+
+W -> B: Trigger website build
+
+deactivateafter W
+
+activate B
+B -> CS: Request content
+CS --> B: Respond with content
+
+box over B: Build website
+
+B -> W: Deploy built website
+
+B -> A: Send updated documents
+
+deactivateafter B
+
+box over A: Save updated documents\nin index
+

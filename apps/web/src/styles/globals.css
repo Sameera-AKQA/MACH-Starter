@@ -1,0 +1,54 @@
+@tailwind base;
+
+body {
+  @apply text-grey-900;
+  font-feature-settings: 'liga', 'kern';
+}
+
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .carousel-max-w {
+    max-width: calc(100vw - 32px);
+
+    @media screen(sm) {
+      max-width: min(100vw - 32px, theme(screens.sm));
+    }
+
+    @media screen(md) {
+      max-width: min(100vw - 48px, theme(screens.md));
+    }
+
+    @media screen(lg) {
+      max-width: min(100vw - 48px, theme(screens.lg));
+    }
+
+    @media screen(xl) {
+      max-width: min(100vw - 48px, theme(screens.xl));
+    }
+
+    @media screen(2xl) {
+      max-width: min(100vw - 48px, theme(screens.2xl));
+    }
+  }
+
+  p.richtext {
+    @apply mb-4;
+    min-height: theme('spacing.6');
+  }
+
+  .searchbox-input::-webkit-search-cancel-button {
+    /*
+      remove the blue cross in chrome browser, or chrome will have 2 reset buttons in searchbox
+      https://stackoverflow.com/questions/68316128/instantsearch-cant-remove-blue-cross-which-resets-query
+    */
+    display: none;
+  }
+}
+
+@property --gradient-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@repo/features",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings=0",
+    "test": "cross-env TS_JEST_DISABLE_VER_CHECKER=true jest --passWithNoTests",
+    "test:ci": "cross-env TS_JEST_DISABLE_VER_CHECKER=true JEST_JUNIT_OUTPUT_DIR=\"./test-results\" jest --ci --reporters=\"default\" --reporters=\"jest-junit\" --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@contentstack/utils": "1.3.3",
+    "@kontent-ai/delivery-sdk": "^16.2.1",
+    "@kontent-ai/rich-text-resolver": "^2.0.4",
+    "@react-aria/i18n": "3.5.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "algoliasearch": "5.38.0",
+    "class-variance-authority": "0.2.4",
+    "clsx": "1.2.1",
+    "contentful": "^9.2.12",
+    "contentstack": "3.19.1",
+    "next": "16.2.6",
+    "react-instantsearch": "^7.32.2",
+    "react-intersection-observer": "9.4.0"
+  },
+  "devDependencies": {
+    "@repo/core": "*",
+    "@repo/eslint-config": "*",
+    "@repo/jest-presets": "*",
+    "@repo/typescript-config": "*",
+    "@repo/ui": "*",
+    "cross-env": "7.0.3",
+    "eslint": "9.39.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "typescript": "5.9.3"
+  },
+  "volta": {
+    "extends": "../../package.json"
+  }
+}

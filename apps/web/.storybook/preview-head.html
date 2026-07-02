@@ -1,0 +1,21 @@
+<script>
+  // Chromatic Playwright injects snapshot code via addScriptTag; Next.js in the
+  // Storybook preview may enforce Trusted Types, so provide a default policy.
+  if (window.trustedTypes && window.trustedTypes.createPolicy) {
+    try {
+      window.trustedTypes.createPolicy('default', {
+        createScript: function (input) {
+          return input
+        },
+        createScriptURL: function (input) {
+          return input
+        },
+        createHTML: function (input) {
+          return input
+        },
+      })
+    } catch (error) {
+      // Policy already registered.
+    }
+  }
+</script>

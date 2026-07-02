@@ -1,0 +1,9 @@
+{
+  "$schema": "https://www.chromatic.com/config-file.schema.json",
+  "onlyChanged": true,
+  "projectId": "Project:6a16c5be08e15327f6abb499",
+  "storybookBaseDir": "apps/web",
+  "buildScriptName": "build:storybook:ci",
+  "externals": ["apps/web/public/**"],
+  "zip": true
+}

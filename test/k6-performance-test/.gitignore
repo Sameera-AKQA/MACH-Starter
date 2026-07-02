@@ -1,0 +1,7 @@
+# k6 run artifacts (timestamped HTML reports / logs).
+# Ignore everything under results/ except the curated baseline folder.
+results/*
+!results/baseline/
+
+# Local secrets
+.env

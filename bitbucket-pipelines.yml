@@ -1,0 +1,247 @@
+image: atlassian/default-image:3
+
+definitions:
+  caches:
+    # Bump cache name when @playwright/test major/minor changes (currently 1.57.0).
+    playwright-browsers: ~/.cache/ms-playwright
+
+  yaml-anchors:
+    - &e2e-failure-artifacts
+      - test/acceptance-test/playwright-report/**
+      - test/acceptance-test/test-results/**
+      - test/acceptance-test/cucumber-report.html
+
+  steps:
+    - step: &e2e-acceptance
+        name: E2E — Playwright · BDD · axe
+        size: 2x
+        max-time: 45
+        caches:
+          - node
+          - playwright-browsers
+        artifacts: *e2e-failure-artifacts
+        script:
+          - . scripts/ci/bitbucket-setup.sh
+          - bash scripts/ci/run-e2e-acceptance.sh
+
+    - step: &e2e-lighthouse
+        name: E2E — Lighthouse performance
+        size: 2x
+        max-time: 45
+        on-fail:
+          strategy: ignore
+        caches:
+          - node
+          - playwright-browsers
+        artifacts: *e2e-failure-artifacts
+        script:
+          - . scripts/ci/bitbucket-setup.sh
+          - bash scripts/ci/run-e2e-lighthouse.sh
+
+    - step: &storybook-build
+        name: Storybook — build static
+        size: 2x
+        max-time: 30
+        caches:
+          - node
+        script:
+          - . scripts/ci/bitbucket-setup.sh
+          - bash scripts/ci/run-storybook-build.sh
+        artifacts:
+          - apps/web/storybook-static/**
+          - test/acceptance-test/.features-gen/**
+
+    - step: &storybook-shard-desktop-1
+        name: Storybook visual — desktop shard 1/2
+        size: 2x
+        max-time: 45
+        caches:
+          - node
+          - playwright-browsers
+        artifacts:
+          - test/acceptance-test/test-results/chromatic-archives/**
+          - test/acceptance-test/playwright-report/**
+          - test/acceptance-test/test-results/**
+        script:
+          - . scripts/ci/bitbucket-setup.sh
+          - bash scripts/ci/run-storybook-visual-shard.sh storybook-desktop 1/2
+
+    - step: &storybook-shard-desktop-2
+        name: Storybook visual — desktop shard 2/2
+        size: 2x
+        max-time: 45
+        caches:
+          - node
+          - playwright-browsers
+        artifacts:
+          - test/acceptance-test/test-results/chromatic-archives/**
+          - test/acceptance-test/playwright-report/**
+          - test/acceptance-test/test-results/**
+        script:
+          - . scripts/ci/bitbucket-setup.sh
+          - bash scripts/ci/run-storybook-visual-shard.sh storybook-desktop 2/2
+
+    - step: &storybook-shard-mobile-1
+        name: Storybook visual — mobile shard 1/2
+        size: 2x
+        max-time: 45
+        caches:
+          - node
+          - playwright-browsers
+        artifacts:
+          - test/acceptance-test/test-results/chromatic-archives/**
+          - test/acceptance-test/playwright-report/**
+          - test/acceptance-test/test-results/**
+        script:
+          - . scripts/ci/bitbucket-setup.sh
+          - bash scripts/ci/run-storybook-visual-shard.sh storybook-mobile 1/2
+
+    - step: &storybook-shard-mobile-2
+        name: Storybook visual — mobile shard 2/2
+        size: 2x
+        max-time: 45
+        caches:
+          - node
+          - playwright-browsers
+        artifacts:
+          - test/acceptance-test/test-results/chromatic-archives/**
+          - test/acceptance-test/playwright-report/**
+          - test/acceptance-test/test-results/**
+        script:
+          - . scripts/ci/bitbucket-setup.sh
+          - bash scripts/ci/run-storybook-visual-shard.sh storybook-mobile 2/2
+
+    - step: &chromatic-upload
+        name: Chromatic — upload
+        max-time: 20
+        on-fail:
+          strategy: ignore
+        caches:
+          - node
+        script:
+          - . scripts/ci/bitbucket-setup.sh
+          - bash scripts/ci/chromatic-upload.sh
+
+    - step: &unit-tests
+        name: Test Pull Request
+        caches:
+          - node
+        script:
+          - . scripts/ci/bitbucket-setup.sh
+          - yarn workspace web generate:stubs
+          - yarn lint:monorepo
+          - yarn format --check
+          - yarn typecheck
+          - yarn lint
+          - yarn test
+
+    - step: &unit-tests-main
+        name: Test main branch
+        caches:
+          - node
+        script:
+          - . scripts/ci/bitbucket-setup.sh
+          - yarn workspace web generate:stubs
+          - yarn lint:monorepo
+          - yarn format --check
+          - yarn typecheck
+          - yarn lint
+          - yarn test
+
+pipelines:
+  pull-requests:
+    '**':
+      - step: *unit-tests
+      - step: *e2e-acceptance
+      - parallel:
+          - step: *e2e-lighthouse
+          - step: *storybook-build
+      - parallel:
+          - step: *storybook-shard-desktop-1
+          - step: *storybook-shard-desktop-2
+          - step: *storybook-shard-mobile-1
+          - step: *storybook-shard-mobile-2
+      - step: *chromatic-upload
+
+  branches:
+    main:
+      - step: *unit-tests-main
+      - step: *e2e-acceptance
+      - parallel:
+          - step: *e2e-lighthouse
+          - step: *storybook-build
+      - parallel:
+          - step: *storybook-shard-desktop-1
+          - step: *storybook-shard-desktop-2
+          - step: *storybook-shard-mobile-1
+          - step: *storybook-shard-mobile-2
+      - step: *chromatic-upload
+
+    master:
+      - step: *unit-tests-main
+      - step: *e2e-acceptance
+      - parallel:
+          - step: *e2e-lighthouse
+          - step: *storybook-build
+      - parallel:
+          - step: *storybook-shard-desktop-1
+          - step: *storybook-shard-desktop-2
+          - step: *storybook-shard-mobile-1
+          - step: *storybook-shard-mobile-2
+      - step: *chromatic-upload
+
+  custom:
+    nightly-cms-matrix:
+      - parallel:
+          - step:
+              name: CMS E2E — Contentful
+              size: 2x
+              max-time: 60
+              caches:
+                - node
+                - playwright-browsers
+              artifacts: *e2e-failure-artifacts
+              script:
+                - . scripts/ci/bitbucket-setup.sh
+                - bash scripts/ci/run-cms-e2e.sh contentful
+          - step:
+              name: CMS E2E — Contentstack
+              size: 2x
+              max-time: 60
+              caches:
+                - node
+                - playwright-browsers
+              artifacts: *e2e-failure-artifacts
+              script:
+                - . scripts/ci/bitbucket-setup.sh
+                - bash scripts/ci/run-cms-e2e.sh contentstack
+          - step:
+              name: CMS E2E — Kontent
+              size: 2x
+              max-time: 60
+              caches:
+                - node
+                - playwright-browsers
+              artifacts: *e2e-failure-artifacts
+              script:
+                - . scripts/ci/bitbucket-setup.sh
+                - bash scripts/ci/run-cms-e2e.sh kontent
+
+    # Manual / scheduled load test (NOT run per-PR). Trigger via
+    # Pipelines → Run pipeline → Custom: k6-load-baseline, or schedule it.
+    # Requires BASE_URL (or env-config uat default) + a Vercel bypass secret.
+    k6-load-baseline:
+      - step:
+          name: k6 — load baseline (staging)
+          size: 2x
+          max-time: 30
+          caches:
+            - node
+          artifacts:
+            - test/k6-performance-test/results/**
+          script:
+            - . scripts/ci/bitbucket-setup.sh
+            - bash scripts/ci/run-k6-baseline.sh baseline
+          after-script:
+            - echo "k6 HTML report location:"
+            - ls -la test/k6-performance-test/results/baseline/*.html 2>/dev/null || echo "No HTML reports generated"
